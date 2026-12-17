@@ -52,6 +52,14 @@ public class CandidateService {
                 .collect(Collectors.toList());
     }
 
+    //logic for searching candidate by email
+    public List<Candidate> searchCandidateByEmail(String email) {
+        return candidateRepository.findAll().stream()
+                .filter(c -> c.getEmail().toLowerCase().contains(email.toLowerCase()))
+                .collect(Collectors.toList());
+    }
+
+
 
     public void deleteCandidate(Long id) {
         candidateRepository.deleteById(id);

@@ -65,4 +65,13 @@ public class CandidateController {
         List<Candidate> candidates = candidateService.searchByName(name);
         return ResponseEntity.ok(candidates);
     }
+
+    //addded the api path and the method that calls the method to search by candidate in service package
+    @GetMapping("/search/email/{email}")
+    public ResponseEntity<List<Candidate>> searchCandidateByEmail(@PathVariable String email) {
+        // call the service and return the result
+        List<Candidate> candidates = candidateService.searchCandidateByEmail(email);
+        return ResponseEntity.ok(candidates);
+    }
+
 }
