@@ -2,6 +2,7 @@ package com.pluralsight.demo.internship.service;
 
 import com.pluralsight.demo.internship.model.Candidate;
 import com.pluralsight.demo.internship.repository.CandidateRepository;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -42,6 +43,12 @@ public class CandidateService {
     public List<Candidate> getCandidatesByFieldOfStudy(String fieldOfStudy) {
         return candidateRepository.findAll().stream()
                 .filter(c -> c.getFieldOfStudy().equalsIgnoreCase(fieldOfStudy))
+                .collect(Collectors.toList());
+    }
+    //logic for search by name
+    public List<Candidate> searchByName(String name) {
+        return candidateRepository.findAll().stream()
+                .filter(c -> c.getName().toLowerCase().contains(name.toLowerCase()))
                 .collect(Collectors.toList());
     }
 

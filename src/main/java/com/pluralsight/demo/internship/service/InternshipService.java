@@ -51,6 +51,7 @@ public class InternshipService {
         return internshipRepository.save(existing);
     }
 
+
     public void deleteInternship(Long id) {
         internshipRepository.deleteById(id);
     }
